@@ -11,7 +11,7 @@
     <header>
         <div class="header-content">
             <i class="fas fa-shield-alt"></i>
-            <h1>AI Phishing Detector</h1>
+            <h1>TEAM ACCESS DENIED</h1>
         </div>
     </header>
     <div class="container">
@@ -47,7 +47,7 @@
                 {% if blacklist %}
                 <ul>
                 {% for url in blacklist %}
-                    <li>{{ url }}</li>
+                    <li>{{ url }} <form method="POST" action="/unblock" style="display:inline;"><input type="hidden" name="unblock_url" value="{{ url }}"><button type="submit"><i class="fas fa-unlock"></i> Unblock</button></form></li>
                 {% endfor %}
                 </ul>
                 {% else %}
@@ -57,7 +57,7 @@
         </div>
     </div>
     <footer>
-        <p>&copy; 2023 AI Phishing Detection System. Stay safe online!</p>
+        <p>&copy; 2025 TEAM ACCESS DENIED. Stay safe online!</p>
     </footer>
 </body>
 </html>

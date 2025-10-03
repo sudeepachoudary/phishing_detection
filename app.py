@@ -45,6 +45,15 @@ def add_block():
             json.dump(list(blacklist), f)
     return redirect('/')
 
+@app.route('/unblock', methods=['POST'])
+def unblock():
+    unblock_url = request.form['unblock_url']
+    if unblock_url in blacklist:
+        blacklist.remove(unblock_url)
+        with open('blacklist.json', 'w') as f:
+            json.dump(list(blacklist), f)
+    return redirect('/')
+
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port)
