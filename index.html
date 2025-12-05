@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1>Phishing URL Detector and Blocker</h1>
+    <form action="/check" method="post">
+        <label for="url">Enter URL to check:</label>
+        <input type="text" id="url" name="url" required>
+        <button type="submit">Check</button>
+    </form>
+    {% if result %}
+        <p>Result for {{ url }}: <strong>{{ result }}</strong></p>
+    {% endif %}
+    <h2>Blacklisted URLs</h2>
+    <ul>
+        {% for item in blacklist %}
+            <li>{{ item }} <a href="/remove/{{ loop.index0 }}">Remove</a></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
