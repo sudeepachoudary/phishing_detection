@@ -6,12 +6,37 @@
     <title>Phishing Detection System</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all links on the page
+            const links = document.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', function(event) {
+                    // Check if the link is to a blocked URL
+                    const href = link.getAttribute('href');
+                    if (href && isBlockedUrl(href)) {
+                        event.preventDefault();
+                        alert('This URL is blocked and cannot be opened.');
+                    }
+                });
+            });
+
+            // Function to check if URL is blocked
+            function isBlockedUrl(url) {
+                // This is a simple check; in a real application, you might need to query the server
+                // For now, we'll assume blocked URLs are those that match the blacklist
+                const blockedUrls = {{ blacklist | tojson }};
+                return blockedUrls.some(blocked => url.includes(blocked));
+            }
+        });
+    </script>
 </head>
 <body>
     <header>
         <div class="header-content">
             <i class="fas fa-shield-alt"></i>
-            <h1>TEAM ACCESS DENIED</h1>
+            
+            <h1>ADVANCED PHISHING DETECTION</h1>
         </div>
     </header>
     <div class="container">
@@ -23,12 +48,33 @@
                     <button type="submit"><i class="fas fa-check"></i> Analyze</button>
                 </div>
             </form>
-            {% if result %}
-            <div class="result {{ 'blocked' if 'blocked' in result.lower() else ('danger' if 'Phishing' in result else 'safe') }}">
-                <i class="fas {{ 'fa-ban' if 'blocked' in result.lower() else ('fa-exclamation-triangle' if 'Phishing' in result else 'fa-check-circle') }}"></i>
-                {{ result }}
-                {% if detected_words %}
-                <p><strong>Detected suspicious keywords:</strong> {{ detected_words | join(', ') }}</p>
+            {% if result_url %}
+            <div class="result {{ 'blocked' if 'blocked' in result_url.lower() else ('danger' if 'Phishing' in result_url else 'safe') }}">
+                <i class="fas {{ 'fa-ban' if 'blocked' in result_url.lower() else ('fa-exclamation-triangle' if 'Phishing' in result_url else 'fa-check-circle') }}"></i>
+                {{ result_url }}
+                {% if 'blocked' in result_url.lower() %}
+                <p><strong>Error:</strong> This URL is blocked and cannot be opened on the device.</p>
+                {% endif %}
+                {% if detected_words_url %}
+                <p><strong>Detected suspicious keywords:</strong> {{ detected_words_url | join(', ') }}</p>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="detection-section">
+            <h2><i class="fas fa-envelope"></i> Email Phishing Detection</h2>
+            <form method="POST" action="/">
+                <div class="input-group">
+                    <textarea name="email" placeholder="Enter email subject and body" rows="5" required>{{ email_subject }}&#10;{{ email_body }}</textarea>
+                </div>
+                <button type="submit"><i class="fas fa-check"></i> Analyze Email</button>
+            </form>
+            {% if result_email %}
+            <div class="result {{ 'danger' if 'Phishing' in result_email else 'safe' }}">
+                <i class="fas {{ 'fa-exclamation-triangle' if 'Phishing' in result_email else 'fa-check-circle' }}"></i>
+                {{ result_email }}
+                {% if detected_words_email %}
+                <p><strong>Detected suspicious keywords:</strong> {{ detected_words_email | join(', ') }}</p>
                 {% endif %}
             </div>
             {% endif %}
